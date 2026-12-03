@@ -41,7 +41,7 @@ jobs:
       # ---------- Code coverage ----------
       - name: Code coverage
         if: always()
-        run: node --test --experimental-test-coverage "tests/*.test.cjs" | tee test-report/coverage.txt
+        run: node --test --experimental-test-coverage tests/*.test.cjs 2>&1 | tee test-report/coverage.txt
 
       # ---------- Report ----------
       - name: Generate HTML test report
