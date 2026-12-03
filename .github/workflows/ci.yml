@@ -1,0 +1,65 @@
+name: CI - Automated Testing
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prepare report folder
+        run: mkdir -p test-report
+
+      # ---------- Functional tests ----------
+      - name: Functional tests
+        run: |
+          node --test \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination=test-report/functional.xml \
+            tests/data-operations.test.cjs tests/regression.test.cjs
+
+      # ---------- Non-functional tests (performance, reliability, security, maintainability) ----------
+      - name: Non-functional tests
+        run: |
+          node --test \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination=test-report/nonfunctional.xml \
+            tests/nonfunctional.test.cjs
+
+      # ---------- Code coverage ----------
+      - name: Code coverage
+        if: always()
+        run: node --test --experimental-test-coverage "tests/*.test.cjs" | tee test-report/coverage.txt
+
+      # ---------- Report ----------
+      - name: Generate HTML test report
+        if: always()
+        run: node scripts/make-report.cjs
+
+      - name: Show results in job summary
+        if: always()
+        run: |
+          echo "## Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "Open the **test-report** artifact below for the full HTML report." >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          grep -E "^# (tests|pass|fail)" test-report/coverage.txt >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-report/
