@@ -1,0 +1,11 @@
+{
+  "name": "train-reservation-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/*.test.cjs\"",
+    "test:functional": "node --test tests/data-operations.test.cjs tests/regression.test.cjs",
+    "test:nonfunctional": "node --test tests/nonfunctional.test.cjs",
+    "report": "node scripts/make-report.cjs"
+  }
+}
