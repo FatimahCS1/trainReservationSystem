@@ -41,13 +41,13 @@ Authors
 Web Interfaces
 
 Login Page
-![](z4)
+![Login Page](z4.png)
 
 Admin Dashboard
-![](z3)
+![Admin Dashboard](z3.png)
 
 Passenger Profile
-![](z2)
+![Passenger Profile](z2.png)
 
-Reports Page
-![](z1)
+Report Page
+![Report Page](z1.png)
