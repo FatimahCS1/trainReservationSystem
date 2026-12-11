@@ -40,3 +40,14 @@ Authors
 
 Web Interfaces
 
+Login Page
+![](z4)
+
+Admin Dashboard
+![](z3)
+
+Passenger Profile
+![](z2)
+
+Reports Page
+![](z1)
