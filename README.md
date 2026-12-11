@@ -29,7 +29,7 @@ Developed as part of a Software Engineering course at Imam Mohammad Ibn Saud Isl
 
 Authors
 
-- Fatimah Abdullah Alhabshi
+- Fatimah Abdullah Alhabshi(Team Leader)
 - Jana Hazem Nomir 
 - Sedra Amro Alyaseen
 - Majd Mamdouh Idris 
